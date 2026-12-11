@@ -1,0 +1,107 @@
+10
+00:00:00,000 --> 00:00:04,770
+Every day, hundreds of new tokens launch
+on Solana. Most investors check a price,
+
+11
+00:00:04,770 --> 00:00:09,540
+and stop there. But price tells you
+nothing about who owns the token, whether
+
+12
+00:00:09,540 --> 00:00:14,310
+the supply can be inflated, or whether
+anyone can actually sell. This agent does
+
+13
+00:00:14,310 --> 00:00:19,080
+the homework for you.
+
+20
+00:00:19,080 --> 00:00:24,365
+Give it any ticker or token address. I'll
+investigate Solana, the established token.
+
+21
+00:00:24,365 --> 00:00:29,650
+Watch the pipeline: the agent resolves the
+token, pulls market data, reads the Solana
+
+22
+00:00:29,650 --> 00:00:34,934
+pools, checks the largest holders and the
+mint authority, and then, this is the
+
+23
+00:00:34,934 --> 00:00:40,219
+important part, it cross-checks every
+number across independent sources before
+
+24
+00:00:40,219 --> 00:00:45,504
+writing anything down.
+
+30
+00:00:45,504 --> 00:00:50,820
+Here's the memo. Solana trades around
+sixty dollars, market cap about
+
+31
+00:00:50,820 --> 00:00:56,136
+thirty-five billion, down about thirty
+percent over thirty days. The largest pool
+
+32
+00:00:56,136 --> 00:01:01,452
+holds almost two billion dollars in
+liquidity. And every number has its source
+
+33
+00:01:01,452 --> 00:01:06,768
+and fetch time next to it, so you can
+check the agent's work.
+
+40
+00:01:06,768 --> 00:01:12,144
+Now the same agent on Bonk, a memecoin.
+Same pipeline, same rules, different
+
+41
+00:01:12,144 --> 00:01:17,520
+facts. Thin liquidity in the top pool,
+ninety-seven percent below its all-time
+
+42
+00:01:17,520 --> 00:01:22,896
+high, and holder concentration unknown.
+The agent doesn't change its mind about
+
+43
+00:01:22,896 --> 00:01:28,272
+what counts as risky. The data does.
+
+50
+00:01:28,272 --> 00:01:34,136
+And we don't ask you to trust the demo.
+Our eval harness ran the agent on ten
+
+51
+00:01:34,136 --> 00:01:40,000
+tokens and checked every number in every
+memo against its source, and against a
+
+52
+00:01:40,000 --> 00:01:45,864
+fresh independent fetch. Ten out of ten
+passed. No hallucinated numbers.
+
+60
+00:01:45,864 --> 00:01:51,444
+Token Due-Diligence Agent. Live CoinGecko
+data, Solana onchain truth, and a memo you
+
+61
+00:01:51,444 --> 00:01:57,024
+can verify line by line. Open source on
+GitHub.
+

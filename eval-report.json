@@ -1,0 +1,207 @@
+{
+  "generatedAt": "2026-12-10T07:47:08.828Z",
+  "tokens": [
+    {
+      "token": "SOL",
+      "checks": {
+        "runCompletes": true,
+        "scoreInRange": true,
+        "hasSources": true,
+        "allSourcesHaveEndpointAndTime": true,
+        "noUndefinedOrNaN": true,
+        "memoHasMetricTable": true,
+        "memoMatchesRunData": true,
+        "flagsValid": true,
+        "independentPriceAgrees": true,
+        "independentMcapAgrees": true
+      },
+      "pass": true,
+      "coinId": "solana",
+      "score": 85,
+      "priceDiffPct": 0,
+      "mcapDiffPct": 0
+    },
+    {
+      "token": "JUP",
+      "checks": {
+        "runCompletes": true,
+        "scoreInRange": true,
+        "hasSources": true,
+        "allSourcesHaveEndpointAndTime": true,
+        "noUndefinedOrNaN": true,
+        "memoHasMetricTable": true,
+        "memoMatchesRunData": true,
+        "flagsValid": true,
+        "independentPriceAgrees": true,
+        "independentMcapAgrees": true
+      },
+      "pass": true,
+      "coinId": "jupiter-exchange-solana",
+      "score": 100,
+      "priceDiffPct": 0,
+      "mcapDiffPct": 0
+    },
+    {
+      "token": "BONK",
+      "checks": {
+        "runCompletes": true,
+        "scoreInRange": true,
+        "hasSources": true,
+        "allSourcesHaveEndpointAndTime": true,
+        "noUndefinedOrNaN": true,
+        "memoHasMetricTable": true,
+        "memoMatchesRunData": true,
+        "flagsValid": true,
+        "independentPriceAgrees": true,
+        "independentMcapAgrees": true
+      },
+      "pass": true,
+      "coinId": "bonk",
+      "score": 85,
+      "priceDiffPct": 0,
+      "mcapDiffPct": 0
+    },
+    {
+      "token": "WIF",
+      "checks": {
+        "runCompletes": true,
+        "scoreInRange": true,
+        "hasSources": true,
+        "allSourcesHaveEndpointAndTime": true,
+        "noUndefinedOrNaN": true,
+        "memoHasMetricTable": true,
+        "memoMatchesRunData": true,
+        "flagsValid": true,
+        "independentPriceAgrees": true,
+        "independentMcapAgrees": true
+      },
+      "pass": true,
+      "coinId": "dogwifcoin",
+      "score": 95,
+      "priceDiffPct": 0.05,
+      "mcapDiffPct": 0.13
+    },
+    {
+      "token": "POPCAT",
+      "checks": {
+        "runCompletes": true,
+        "scoreInRange": true,
+        "hasSources": true,
+        "allSourcesHaveEndpointAndTime": true,
+        "noUndefinedOrNaN": true,
+        "memoHasMetricTable": true,
+        "memoMatchesRunData": true,
+        "flagsValid": true,
+        "independentPriceAgrees": true,
+        "independentMcapAgrees": true
+      },
+      "pass": true,
+      "coinId": "popcat",
+      "score": 95,
+      "priceDiffPct": 0.01,
+      "mcapDiffPct": 0.01
+    },
+    {
+      "token": "PYTH",
+      "checks": {
+        "runCompletes": true,
+        "scoreInRange": true,
+        "hasSources": true,
+        "allSourcesHaveEndpointAndTime": true,
+        "noUndefinedOrNaN": true,
+        "memoHasMetricTable": true,
+        "memoMatchesRunData": true,
+        "flagsValid": true,
+        "independentPriceAgrees": true,
+        "independentMcapAgrees": true
+      },
+      "pass": true,
+      "coinId": "pyth-network",
+      "score": 90,
+      "priceDiffPct": 0.03,
+      "mcapDiffPct": 0.02
+    },
+    {
+      "token": "RAY",
+      "checks": {
+        "runCompletes": true,
+        "scoreInRange": true,
+        "hasSources": true,
+        "allSourcesHaveEndpointAndTime": true,
+        "noUndefinedOrNaN": true,
+        "memoHasMetricTable": true,
+        "memoMatchesRunData": true,
+        "flagsValid": true,
+        "independentPriceAgrees": true,
+        "independentMcapAgrees": true
+      },
+      "pass": true,
+      "coinId": "raydium",
+      "score": 95,
+      "priceDiffPct": 0,
+      "mcapDiffPct": 0.05
+    },
+    {
+      "token": "ORCA",
+      "checks": {
+        "runCompletes": true,
+        "scoreInRange": true,
+        "hasSources": true,
+        "allSourcesHaveEndpointAndTime": true,
+        "noUndefinedOrNaN": true,
+        "memoHasMetricTable": true,
+        "memoMatchesRunData": true,
+        "flagsValid": true,
+        "independentPriceAgrees": true,
+        "independentMcapAgrees": true
+      },
+      "pass": true,
+      "coinId": "orca",
+      "score": 70,
+      "priceDiffPct": 0,
+      "mcapDiffPct": 0.01
+    },
+    {
+      "token": "HNT",
+      "checks": {
+        "runCompletes": true,
+        "scoreInRange": true,
+        "hasSources": true,
+        "allSourcesHaveEndpointAndTime": true,
+        "noUndefinedOrNaN": true,
+        "memoHasMetricTable": true,
+        "memoMatchesRunData": true,
+        "flagsValid": true,
+        "independentPriceAgrees": true,
+        "independentMcapAgrees": true
+      },
+      "pass": true,
+      "coinId": "helium",
+      "score": 55,
+      "priceDiffPct": 0.02,
+      "mcapDiffPct": 0.01
+    },
+    {
+      "token": "RENDER",
+      "checks": {
+        "runCompletes": true,
+        "scoreInRange": true,
+        "hasSources": true,
+        "allSourcesHaveEndpointAndTime": true,
+        "noUndefinedOrNaN": true,
+        "memoHasMetricTable": true,
+        "memoMatchesRunData": true,
+        "flagsValid": true,
+        "independentPriceAgrees": true,
+        "independentMcapAgrees": true
+      },
+      "pass": true,
+      "coinId": "render-token",
+      "score": 45,
+      "priceDiffPct": 0,
+      "mcapDiffPct": 0.13
+    }
+  ],
+  "pass": 10,
+  "fail": 0
+}

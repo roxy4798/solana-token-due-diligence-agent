@@ -1,0 +1,19 @@
+# Node / build
+node_modules/
+dist/
+*.local
+
+# Env — NEVER commit real keys. Only .env.example belongs in the repo.
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+.vscode/
+*.log
+
+# Test / video intermediates (rebuildable)
+test-results/
+playwright-report/
+video/work/
