@@ -17,13 +17,25 @@ const RPCS = [
   'https://solana.api.onfinality.io/public',
 ]
 
+// web3.js sets no fetch timeout of its own, so one hung public RPC could
+// stall an investigation forever instead of falling through to the next
+// endpoint. Bound every request; the endpoint walk below is the retry.
+const RPC_TIMEOUT_MS = 10_000
+
 async function withRpc<T>(fn: (conn: Connection) => Promise<T>): Promise<T> {
   let lastErr: unknown
   for (const url of RPCS) {
     // One retry after a short backoff: public RPCs often 429 briefly.
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        const conn = new Connection(url, 'confirmed')
+        const conn = new Connection(url, {
+          commitment: 'confirmed',
+          // We already retry across endpoints; web3.js's built-in 429 loop
+          // (5 tries on the same endpoint) would only multiply the wait.
+          disableRetryOnRateLimit: true,
+          fetchMiddleware: (info, init, fetch) =>
+            fetch(info, { ...init, signal: AbortSignal.timeout(RPC_TIMEOUT_MS) }),
+        })
         return await fn(conn)
       } catch (err) {
         lastErr = err

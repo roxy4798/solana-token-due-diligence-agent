@@ -50,6 +50,10 @@ export function getClient(): Coingecko {
       demoAPIKey: key && key.trim() ? key.trim() : undefined,
       environment: 'demo',
       maxRetries: 2,
+      // SDK default is 60s per attempt; with its 2 retries inside our own
+      // 3-try pipeline retry, one hung endpoint could eat ~9 minutes.
+      // 20s matches the raw-fetch calls and still retries on top.
+      timeout: 20_000,
     })
   }
   return client
@@ -181,7 +185,9 @@ export async function getCoin(id: string) {
       const url =
         `https://api.coingecko.com/api/v3/coins/${encodeURIComponent(id)}` +
         `?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false`
-      const res = await fetch(url)
+      // Bounded like every other call here (the SDK paths get a 20s client
+      // timeout): a hung socket must fail the step, not the whole memo.
+      const res = await fetch(url, { signal: AbortSignal.timeout(20_000) })
       if (!res.ok) throw new Error(`CoinGecko /coins/${id} returned HTTP ${res.status}.`)
       return coinDetailSchema.parse(await res.json())
     } catch (err) {

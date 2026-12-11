@@ -108,7 +108,17 @@ export async function withRetry<T>(fn: () => Promise<T>, tries = 3, baseMs = 100
       return await fn()
     } catch (err) {
       last = err
-      if (i < tries - 1) await new Promise((r) => setTimeout(r, baseMs * (i + 1)))
+      if (i < tries - 1) {
+        // A 429 will not clear in a second: keyless CoinGecko / GeckoTerminal
+        // limits are per-minute and shared by everyone on the same IP (an
+        // office NAT, a CI runner), so retrying after 1-2s just spends the
+        // remaining tries inside the same limited window. Wait 12s, then 24s,
+        // so a later try can land in a fresh window. Other errors keep the
+        // short backoff. (The SDK's own retries already ran inside fn().)
+        const rateLimited = err instanceof Error && /\b429\b/.test(err.message)
+        const delay = (rateLimited ? 12_000 : baseMs) * (i + 1)
+        await new Promise((r) => setTimeout(r, delay))
+      }
     }
   }
   throw last

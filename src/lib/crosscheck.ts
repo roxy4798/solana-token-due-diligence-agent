@@ -39,6 +39,7 @@ export async function birdeyeCrossCheck(address: string): Promise<CrossCheck[]> 
   try {
     const priceRes = await fetch(`https://public-api.birdeye.so/defi/price?address=${address}`, {
       headers: { 'X-API-KEY': key, accept: 'application/json' },
+      signal: AbortSignal.timeout(20_000),
     })
     if (priceRes.ok) {
       const j = (await priceRes.json()) as { data?: { value?: number } }
@@ -53,7 +54,10 @@ export async function birdeyeCrossCheck(address: string): Promise<CrossCheck[]> 
     }
     const secRes = await fetch(
       `https://public-api.birdeye.so/defi/token_security?address=${address}`,
-      { headers: { 'X-API-KEY': key, accept: 'application/json' } },
+      {
+        headers: { 'X-API-KEY': key, accept: 'application/json' },
+        signal: AbortSignal.timeout(20_000),
+      },
     )
     if (secRes.ok) {
       const j = (await secRes.json()) as {
@@ -87,6 +91,7 @@ export async function vybeCrossCheck(address: string): Promise<CrossCheck[]> {
   try {
     const res = await fetch(`https://api.vybenetwork.xyz/token/${address}/top-holders?limit=10`, {
       headers: { 'X-API-KEY': key, accept: 'application/json' },
+      signal: AbortSignal.timeout(20_000),
     })
     if (!res.ok) return []
     const j = (await res.json()) as { data?: { holders?: { percentageOfSupplyHeld?: number }[] } }
